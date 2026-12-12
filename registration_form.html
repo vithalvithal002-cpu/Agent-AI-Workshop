@@ -1,0 +1,62 @@
+<!doctype html>
+<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Project Registration</title>
+</head>
+<body>
+  <main>
+    <h1>Student Project Registration</h1>
+    <form id="registration-form">
+      <p>
+        <label for="student_name">Student name</label>
+        <input id="student_name" name="student_name" type="text">
+      </p>
+      <p>
+        <label for="year">Year of study</label>
+        <input id="year" name="year" type="text">
+      </p>
+      <p>
+        <label for="department">Department</label>
+        <input id="department" name="department" type="text">
+      </p>
+      <p>
+        <label for="usn">USN</label>
+        <input id="usn" name="usn" type="text">
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email">
+      </p>
+      <p>
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel">
+      </p>
+      <fieldset>
+        <legend>Food preference</legend>
+        <label><input name="food_preference" type="radio" value="veg"> Vegetarian</label>
+        <label><input name="food_preference" type="radio" value="non-veg"> Non-vegetarian</label>
+      </fieldset>
+      <p>
+        <label for="team_name">Team name</label>
+        <input id="team_name" name="team_name" type="text">
+      </p>
+      <p>
+        <label for="idea">Project idea</label>
+        <textarea id="idea" name="idea" rows="4"></textarea>
+      </p>
+      <button type="submit">Submit registration</button>
+      <p id="submit-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    document.querySelector("#registration-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#submit-status").textContent =
+        "Demo submitted locally. No information was sent.";
+    });
+  </script>
+</body>
+</html>

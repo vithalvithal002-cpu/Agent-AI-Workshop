@@ -1,0 +1,320 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap");
+
+/* ---------- Tokens: blueprint paper + ink + highlighter ---------- */
+:root {
+  --paper: #e9f1f8;
+  --grid: #c3d6e8;
+  --sheet: #fbfdff;
+  --ink: #17245a;
+  --ink-soft: #4b5a8f;
+  --marker: #ffd23f;
+  --marker-soft: #fff0a8;
+  --error: #c2382f;
+
+  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page: graph paper ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 4vw, 3.5rem) 1rem;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- The sheet ---------- */
+main {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: sheet-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* strip of tape holding the sheet down */
+main::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--marker);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  opacity: 0.92;
+}
+
+h1 {
+  margin: 0.5rem 0 1.75rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(8rem, 6vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  /* highlighter stroke under the whole title */
+  background: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 92%, transparent 92%);
+  display: inline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Form grid ---------- */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+form > p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* full-width rows */
+form > p:has(#student_name),
+form > p:has(#email),
+form > p:has(#team_name),
+form > p:has(#idea),
+form > fieldset,
+form > button,
+#submit-status {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Labels ---------- */
+label,
+legend {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+/* ---------- Inputs ---------- */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  outline: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.5;
+}
+
+input:hover,
+textarea:hover {
+  background: #f6faff;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--marker);
+  transform: translate(-2px, -2px);
+}
+
+/* gentle feedback once the person has typed something invalid */
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--error);
+}
+
+/* ---------- Food preference: pick-one chips ---------- */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  float: left;
+  width: 100%;
+}
+
+fieldset label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1rem 0.6rem 0.8rem;
+  font-family: var(--body);
+  font-weight: 600;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* hide native radio, draw our own dot */
+fieldset input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+}
+
+fieldset input[type="radio"]::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--marker);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+fieldset input[type="radio"]:checked::after {
+  transform: scale(1);
+}
+
+fieldset label:hover {
+  box-shadow: 3px 3px 0 var(--marker);
+}
+
+fieldset label:has(input:checked) {
+  color: #fff;
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--marker);
+}
+
+fieldset label:has(input:checked) input[type="radio"] {
+  background: var(--ink);
+  border-color: var(--marker);
+}
+
+/* ---------- Submit ---------- */
+button[type="submit"] {
+  justify-self: start;
+  margin-top: 0.4rem;
+  padding: 0.85rem 1.6rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: var(--marker);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+button[type="submit"]:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* ---------- Status message ---------- */
+#submit-status {
+  margin: 0;
+}
+
+#submit-status:not(:empty) {
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--marker-soft);
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+}
+
+/* ---------- Keyboard focus ---------- */
+:is(button, input[type="radio"]):focus-visible,
+fieldset label:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 560px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    justify-self: stretch;
+  }
+}

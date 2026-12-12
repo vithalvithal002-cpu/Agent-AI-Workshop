@@ -3,3 +3,4 @@
 .venvCopy/
 _pycache_/
 last_photo.jpg
+.env

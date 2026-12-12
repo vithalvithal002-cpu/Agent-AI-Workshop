@@ -1,0 +1,15 @@
+From: WhatsApp group "CSE 3rd Year"
+hi sir im Ravi Kumar from 3rd yr CSE, usn 2BL22CS045. mail ravi.kumar@example.com
+phone 98450 12345. veg food pls. team ByteBusters, idea is an app that finds free classrooms
+---
+From: Email
+Dear coordinator, I am Sneha Patil, 2nd year AI&ML (USN 2BL23AI012).
+You can reach me on sneha.patil@example.com or 9900112233.
+I eat non-veg. Our team "Smart Krishi" wants to build a crop disease detector using phone photos.
+---
+From: WhatsApp
+bro register me also.. Arjun, mech 4th year. team name GearHeads. idea: IoT helmet for bikers
+---
+From: Google Form comment
+Name: Fatima Shaikh | ECE | 3rd year | USN: 2BL22EC077 | fatima.s@example
+Phone: 87654 32109 | Veg | Team: CircuitQueens | Idea: low-cost smart energy meter
